@@ -1,0 +1,12 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="kv">
+  <div class="kv__label">{label}</div>
+  <div class="kv__value"><slot /></div>
+</div>

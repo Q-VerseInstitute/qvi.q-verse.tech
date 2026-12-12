@@ -1,0 +1,70 @@
+---
+import Topbar from '@components/Topbar.astro';
+import Sidebar from '@components/Sidebar.astro';
+import { CLEARANCE } from '@lib/auth';
+import type { Role, SectionKey } from '@lib/types';
+
+import '@fontsource-variable/inter';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '@styles/global.css';
+
+interface Props {
+  title: string;
+  activePage: SectionKey;
+  minRole?: Role;
+}
+
+const { title, activePage, minRole = 'guest' } = Astro.props;
+const required = CLEARANCE[minRole];
+---
+
+<!doctype html>
+<html lang="ru" data-required={required}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · QVI</title>
+    <meta name="description" content="Q-Verse Institute — внутренняя исследовательская база данных." />
+    <meta name="theme-color" content="#080A0C" />
+    <link rel="icon" type="image/png" href="/qvi.png" />
+    <meta name="robots" content="noindex, nofollow" />
+
+    <script is:inline src="/guard.js"></script>
+  </head>
+
+  <body>
+    <div class="denied-screen">
+      <div class="guard">
+        <div class="guard__code">ACCESS DENIED</div>
+        <div class="guard__text">
+          Ваш уровень допуска недостаточен для доступа к этому разделу.<br />
+          Запрос зарегистрирован в системном журнале.
+        </div>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <Topbar />
+      <Sidebar activePage={activePage} />
+
+      <div class="main">
+        <main class="page">
+          <slot />
+        </main>
+
+        <footer class="statusbar">
+          <span>QVI-ID: <b>QVI-NODE-07</b></span>
+          <span>СЕКТОР: <b>3</b></span>
+          <span>СИНХРОНИЗАЦИЯ: <b>2026-12-11 16:42:03</b></span>
+          <span>ЦЕЛОСТНОСТЬ: <b class="ok">НОМИНАЛЬНАЯ</b></span>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      import '../scripts/layout';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,187 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StatusPill from '@components/StatusPill.astro';
+import ClassTag from '@components/ClassTag.astro';
+import { LAYERS } from '@data/layers';
+import { EXPERIMENTS } from '@data/experiments';
+import { INCIDENTS } from '@data/incidents';
+import { getDocuments } from '@lib/documents';
+import { NOTIFICATIONS } from '@data/notifications';
+import { PERSONNEL } from '@data/personnel';
+import { fmtDate } from '@lib/format';
+import { isRestrictedDoc } from '@lib/access';
+
+const stableCount = LAYERS.filter((l) => l.stability === 'STABLE').length;
+const criticalCount = LAYERS.filter((l) => l.stability === 'CRITICAL').length;
+const unstableCount = LAYERS.filter((l) => l.stability === 'UNSTABLE').length;
+const activeExperiments = EXPERIMENTS.filter((e) => e.status === 'ACTIVE').length;
+
+const allDocs = await getDocuments();
+
+const recentDocs = allDocs
+  .filter((d) => !isRestrictedDoc(d.classification))
+  .sort((a, b) => b.modified.localeCompare(a.modified))
+  .slice(0, 5);
+const recentNotifications = [...NOTIFICATIONS].sort((a, b) => b.timestamp.localeCompare(a.timestamp));
+const peopleById = Object.fromEntries(PERSONNEL.map((p) => [p.id, p.name]));
+
+const criticalAlerts = NOTIFICATIONS.filter((n) => n.level === 'CRITICAL' && !n.acknowledged);
+---
+
+<BaseLayout title="Обзор системы" activePage="dashboard" minRole="guest">
+  <div class="page__head">
+    <div class="kicker">QVI :: OVERVIEW</div>
+    <h1 class="page__title">Обзор системы</h1>
+    <p class="page__sub">
+      Оперативная сводка по состоянию слоёв и активности института. Сессия:
+      <span data-field="user-name">—</span> · допуск
+      <span data-field="user-clearance">—</span>.
+    </p>
+  </div>
+
+  <div class="stack">
+    {
+      criticalAlerts.length > 0 && (
+        <div class="stack">
+          {criticalAlerts.map((n) => (
+            <div class="alert alert--critical">
+              <span>{n.title}</span>
+              <span>{n.message}</span>
+            </div>
+          ))}
+        </div>
+      )
+    }
+
+    <div class="grid grid--stats">
+      <div class="stat">
+        <div class="stat__label">Слоёв в реестре</div>
+        <div class="stat__value">{LAYERS.length}</div>
+        <div class="stat__meta">РЕЕСТР LYR</div>
+      </div>
+      <div class="stat">
+        <div class="stat__label">Стабильных</div>
+        <div class="stat__value cyan">{stableCount}</div>
+        <div class="stat__meta">STATUS: STABLE</div>
+      </div>
+      <div class="stat stat--alert">
+        <div class="stat__label">Критических</div>
+        <div class="stat__value red">{criticalCount}</div>
+        <div class="stat__meta">STATUS: CRITICAL</div>
+      </div>
+      <div class="stat stat--warn">
+        <div class="stat__label">Нестабильных</div>
+        <div class="stat__value amber">{unstableCount}</div>
+        <div class="stat__meta">STATUS: UNSTABLE</div>
+      </div>
+    </div>
+
+    <div class="grid grid--2">
+      <div class="panel">
+        <div class="panel__head">
+          <span class="panel__title">Активные слои</span>
+          <span class="aside">{LAYERS.length} ЗАПИСЕЙ</span>
+        </div>
+        <div class="panel__body">
+          {LAYERS.map((l) => (
+            <div class="row">
+              <span class="row__id">{l.id}</span>
+              <span class="row__body">
+                <div class="row__title">{l.name} · {l.designation}</div>
+                <div class="row__meta">НАБЛЮДЕНИЕ: {fmtDate(l.lastObserved)}</div>
+              </span>
+              <span class="row__aside">
+                <StatusPill value={l.stability} />
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head">
+          <span class="panel__title">Системные уведомления</span>
+          <span class="aside">QVI-CORE</span>
+        </div>
+        <div class="panel__body">
+          {recentNotifications.map((n) => (
+            <div class="row">
+              <span class="row__body">
+                <div class="row__title">{n.title}</div>
+                <div class="row__meta">{n.message}</div>
+              </span>
+              <span class="row__aside">
+                <StatusPill value={n.level} />
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid--3">
+      <div class="panel" data-min-role="researcher">
+        <div class="panel__head">
+          <span class="panel__title">Текущие эксперименты</span>
+          <span class="aside">{activeExperiments} АКТИВНО</span>
+        </div>
+        <div class="panel__body">
+          {EXPERIMENTS.map((e) => (
+            <div class="row">
+              <span class="row__id">{e.id}</span>
+              <span class="row__body">
+                <div class="row__title">{e.title}</div>
+                <div class="row__meta">{e.layers.join(', ')}</div>
+              </span>
+              <span class="row__aside">
+                <StatusPill value={e.status} />
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="panel" data-min-role="researcher">
+        <div class="panel__head">
+          <span class="panel__title">Последние инциденты</span>
+          <span class="aside">QVI-LOG</span>
+        </div>
+        <div class="panel__body">
+          {INCIDENTS.map((i) => (
+            <div class="row">
+              <span class="row__id">{i.id}</span>
+              <span class="row__body">
+                <div class="row__title">{i.layer} · {fmtDate(i.date)}</div>
+                <div class="row__meta">{i.description}</div>
+              </span>
+              <span class="row__aside">
+                <StatusPill value={i.severity} />
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="panel" data-min-role="researcher">
+        <div class="panel__head">
+          <span class="panel__title">Последние документы</span>
+          <span class="aside">АРХИВ</span>
+        </div>
+        <div class="panel__body">
+          {recentDocs.map((d) => (
+            <div class="row">
+              <span class="row__id">{d.id}</span>
+              <span class="row__body">
+                <div class="row__title">{d.title}</div>
+                <div class="row__meta">{peopleById[d.author] ?? d.author} · {fmtDate(d.modified)}</div>
+              </span>
+              <span class="row__aside">
+                <ClassTag value={d.classification} />
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

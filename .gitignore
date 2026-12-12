@@ -1,0 +1,16 @@
+/node_modules/
+
+/dist/
+
+/.astro/
+
+/src/content/documents/
+
+/.vscode/
+
+.DS_Store
+Thumbs.db
+
+.env
+.env.*
+

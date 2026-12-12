@@ -1,0 +1,29 @@
+---
+interface Props {
+  code: string;
+  title: string;
+  description: string;
+}
+
+const { code, title, description } = Astro.props;
+---
+
+<div class="page__head">
+  <div class="kicker">QVI :: {code}</div>
+  <h1 class="page__title">{title}</h1>
+  <p class="page__sub">{description}</p>
+</div>
+
+<div class="panel">
+  <div class="panel__head">
+    <span class="panel__title">Состояние модуля</span>
+    <span class="aside">QVI-CORE</span>
+  </div>
+  <div class="panel__body padded">
+    <div class="alert alert--info">
+      <span>[QVI::LOG]</span>
+      <span>Модуль находится в стадии интеграции. Раздел будет развёрнут на этапе 2.</span>
+    </div>
+    <div class="empty">Данные появятся после синхронизации реестра</div>
+  </div>
+</div>

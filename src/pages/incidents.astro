@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StatusPill from '@components/StatusPill.astro';
+import { INCIDENTS } from '@data/incidents';
+import { layerName } from '@lib/registry';
+import { fmtDate } from '@lib/format';
+
+const sorted = [...INCIDENTS].sort((a, b) => b.date.localeCompare(a.date));
+
+function casualties(n: number | null): string {
+  return n === null ? 'Н/Д' : String(n);
+}
+---
+
+<BaseLayout title="Инциденты" activePage="incidents" minRole="researcher">
+  <div class="page__head">
+    <div class="kicker">QVI :: INCIDENT REPORTS</div>
+    <h1 class="page__title">Отчёты об инцидентах</h1>
+    <p class="page__sub">Реестр зарегистрированных инцидентов и их текущий статус.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel__head">
+      <span class="panel__title">Инциденты</span>
+      <span class="aside">{INCIDENTS.length} ЗАПИСЕЙ</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Серьёзность</th>
+            <th>Слой</th>
+            <th>Дата</th>
+            <th>Статус</th>
+            <th>Потери</th>
+            <th>Описание</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((i) => (
+            <tr>
+              <td><a class="mono id" href={`/incidents/${i.id}`}>{i.id}</a></td>
+              <td><StatusPill value={i.severity} /></td>
+              <td class="mono">{layerName(i.layer)}</td>
+              <td class="mono">{fmtDate(i.date)}</td>
+              <td><StatusPill value={i.status} /></td>
+              <td class="mono">{casualties(i.casualties)}</td>
+              <td>{i.description}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

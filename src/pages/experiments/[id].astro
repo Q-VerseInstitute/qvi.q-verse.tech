@@ -1,0 +1,82 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StatusPill from '@components/StatusPill.astro';
+import KV from '@components/KV.astro';
+import { EXPERIMENTS } from '@data/experiments';
+import { personName, layerName, documentTitle } from '@lib/registry';
+import { fmtDate } from '@lib/format';
+import type { Experiment } from '@lib/types';
+
+export function getStaticPaths() {
+  return EXPERIMENTS.map((e) => ({ params: { id: e.id }, props: { experiment: e } }));
+}
+
+interface Props {
+  experiment: Experiment;
+}
+
+const { experiment } = Astro.props;
+
+const docTitles: Record<string, string> = {};
+for (const id of experiment.documents) {
+  docTitles[id] = await documentTitle(id);
+}
+---
+
+<BaseLayout title={experiment.title} activePage="experiments" minRole="researcher">
+  <div class="page__head">
+    <div class="kicker">QVI :: EXPERIMENT {experiment.id}</div>
+    <h1 class="page__title">{experiment.title}</h1>
+    <p class="page__sub">{experiment.objective}</p>
+  </div>
+
+  <div class="stack">
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__title">Описание</span>
+      </div>
+      <div class="panel__body padded">
+        <p>{experiment.description}</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__title">Параметры</span>
+      </div>
+      <div class="panel__body">
+        <KV label="Статус"><StatusPill value={experiment.status} /></KV>
+        <KV label="Начало"><span class="mono">{fmtDate(experiment.startDate)}</span></KV>
+        <KV label="Окончание">
+          <span class="mono">{experiment.endDate ? fmtDate(experiment.endDate) : '–'}</span>
+        </KV>
+        <KV label="Слои">
+          {experiment.layers.map((l) => (
+            <div><a class="link" href={`/layers/${l}`}>{layerName(l)}</a></div>
+          ))}
+        </KV>
+        {experiment.personnel.length > 0 && (
+          <KV label="Персонал">
+            {experiment.personnel.map((p) => (
+              <div><a class="link" href={`/personnel/${p}`}>{personName(p)}</a></div>
+            ))}
+          </KV>
+        )}
+        {experiment.documents.length > 0 && (
+          <KV label="Документы">
+            {experiment.documents.map((d) => (
+              <div><a class="link" href={`/documents/${d}`}>{docTitles[d]}</a></div>
+            ))}
+          </KV>
+        )}
+        {experiment.incidents.length > 0 && (
+          <KV label="Инциденты">
+            {experiment.incidents.map((i) => (
+              <div><a class="link" href={`/incidents/${i}`}>{i}</a></div>
+            ))}
+          </KV>
+        )}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

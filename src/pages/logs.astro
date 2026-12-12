@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StatusPill from '@components/StatusPill.astro';
+import { LOGS } from '@data/logs';
+import { fmtTimestamp } from '@lib/format';
+
+const sorted = [...LOGS].sort((a, b) => b.timestamp.localeCompare(a.timestamp));
+---
+
+<BaseLayout title="Системные журналы" activePage="logs" minRole="researcher">
+  <div class="page__head">
+    <div class="kicker">QVI :: SYSTEM LOGS</div>
+    <h1 class="page__title">Системные журналы</h1>
+    <p class="page__sub">Технические записи систем QVI: события, источники и уровни важности.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel__head">
+      <span class="panel__title">Журнал событий</span>
+      <span class="aside">{LOGS.length} ЗАПИСЕЙ</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Время</th>
+            <th>ID</th>
+            <th>Уровень</th>
+            <th>Категория</th>
+            <th>Источник</th>
+            <th>Сообщение</th>
+          </tr>
+        </thead>
+        <tbody>
+          {sorted.map((l) => (
+            <tr>
+              <td class="mono">{fmtTimestamp(l.timestamp)}</td>
+              <td class="mono">{l.id}</td>
+              <td><StatusPill value={l.level} /></td>
+              <td class="mono">{l.category}</td>
+              <td class="mono">{l.source}</td>
+              <td>{l.message}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

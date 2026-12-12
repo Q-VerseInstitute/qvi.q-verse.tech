@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StatusPill from '@components/StatusPill.astro';
+import ClassTag from '@components/ClassTag.astro';
+import { LAYERS } from '@data/layers';
+import { personName } from '@lib/registry';
+import { fmtDate } from '@lib/format';
+---
+
+<BaseLayout title="Реестр слоёв" activePage="layers" minRole="guest">
+  <div class="page__head">
+    <div class="kicker">QVI :: LAYER REGISTRY</div>
+    <h1 class="page__title">Реестр слоёв</h1>
+    <p class="page__sub">Централизованный каталог всех известных слоёв реальности.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel__head">
+      <span class="panel__title">Каталог слоёв</span>
+      <span class="aside">{LAYERS.length} ЗАПИСЕЙ</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Слой</th>
+            <th>Стабильность</th>
+            <th>Класс</th>
+            <th>Обнаружен</th>
+            <th>Наблюдение</th>
+            <th>Персонал</th>
+          </tr>
+        </thead>
+        <tbody>
+          {LAYERS.map((l) => (
+            <tr>
+              <td><a class="mono id" href={`/layers/${l.id}`}>{l.id}</a></td>
+              <td>
+                {l.name}
+                <div class="fade">{l.designation}</div>
+              </td>
+              <td><StatusPill value={l.stability} /></td>
+              <td><ClassTag value={l.classification} /></td>
+              <td class="mono">{fmtDate(l.discovered)}</td>
+              <td class="mono">{fmtDate(l.lastObserved)}</td>
+              <td class="mono">{l.personnel.map(personName).join(', ')}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StatusPill from '@components/StatusPill.astro';
+import ClassTag from '@components/ClassTag.astro';
+import KV from '@components/KV.astro';
+import { LAYERS } from '@data/layers';
+import { personName, experimentTitle, documentTitle } from '@lib/registry';
+import { fmtDate } from '@lib/format';
+import type { Layer } from '@lib/types';
+
+export function getStaticPaths() {
+  return LAYERS.map((l) => ({ params: { id: l.id }, props: { layer: l } }));
+}
+
+interface Props {
+  layer: Layer;
+}
+
+const { layer } = Astro.props;
+
+const docTitles: Record<string, string> = {};
+for (const id of layer.documents) {
+  docTitles[id] = await documentTitle(id);
+}
+---
+
+<BaseLayout title={layer.name} activePage="layers" minRole="guest">
+  <div class="page__head">
+    <div class="kicker">QVI :: LAYER {layer.id}</div>
+    <h1 class="page__title">{layer.name}</h1>
+    <p class="page__sub">{layer.designation}</p>
+  </div>
+
+  <div class="stack">
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__title">Описание</span>
+      </div>
+      <div class="panel__body padded">
+        <p>{layer.description}</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__title">Параметры</span>
+      </div>
+      <div class="panel__body">
+        <KV label="Стабильность"><StatusPill value={layer.stability} /></KV>
+        <KV label="Классификация"><ClassTag value={layer.classification} /></KV>
+        <KV label="Обнаружен"><span class="mono">{fmtDate(layer.discovered)}</span></KV>
+        <KV label="Последнее наблюдение"><span class="mono">{fmtDate(layer.lastObserved)}</span></KV>
+        <KV label="Персонал">
+          {layer.personnel.map((p) => (
+            <div><a class="link" href={`/personnel/${p}`}>{personName(p)}</a></div>
+          ))}
+        </KV>
+        {layer.experiments.length > 0 && (
+          <KV label="Эксперименты">
+            {layer.experiments.map((e) => (
+              <div><a class="link" href={`/experiments/${e}`}>{experimentTitle(e)}</a></div>
+            ))}
+          </KV>
+        )}
+        {layer.documents.length > 0 && (
+          <KV label="Документы">
+            {layer.documents.map((d) => (
+              <div><a class="link" href={`/documents/${d}`}>{docTitles[d]}</a></div>
+            ))}
+          </KV>
+        )}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

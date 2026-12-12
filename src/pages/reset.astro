@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '@styles/reset.css';
+import resetData from '@data/reset.json';
+
+const target = resetData.target;
+const rampDays = resetData.rampDays ?? 30;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RESET · QVI</title>
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="/qvi.png" />
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+  <body data-target={target} data-ramp-days={rampDays}>
+    <canvas id="particles"></canvas>
+    <div class="noise"></div>
+
+    <main class="reset">
+      <div class="reset__label">[QVI :: RESET PROTOCOL]</div>
+      <h1 class="reset__title">SYSTEM RESET</h1>
+      <div class="timer">
+        <div class="timer__block">
+          <span class="timer__num" id="d" data-v="00">00</span>
+          <span class="timer__label">дней</span>
+        </div>
+        <span class="sep">:</span>
+        <div class="timer__block">
+          <span class="timer__num" id="h" data-v="00">00</span>
+          <span class="timer__label">часов</span>
+        </div>
+        <span class="sep">:</span>
+        <div class="timer__block">
+          <span class="timer__num" id="m" data-v="00">00</span>
+          <span class="timer__label">минут</span>
+        </div>
+        <span class="sep">:</span>
+        <div class="timer__block">
+          <span class="timer__num" id="s" data-v="00">00</span>
+          <span class="timer__label">секунд</span>
+        </div>
+      </div>
+      <div class="reset__sub"></div>
+    </main>
+
+    <div class="reset__footer">QVI-NODE-07 · SECTOR 3 · SESSION <span id="sid">—</span></div>
+
+    <script is:inline src="/reset.js"></script>
+  </body>
+</html>

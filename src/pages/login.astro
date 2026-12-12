@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '@styles/global.css';
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Аутентификация · QVI</title>
+    <meta name="description" content="Q-Verse Institute — внутренняя исследовательская база данных." />
+    <meta name="theme-color" content="#080A0C" />
+    <link rel="icon" type="image/png" href="/qvi.png" />
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+
+  <body>
+    <div class="login">
+      <div class="login__card">
+        <div class="login__brand">
+          <span class="login__logo">
+            <img src="/qvi.png" alt="QVI" />
+          </span>
+          <span>
+            <div class="login__name">Q-VERSE INSTITUTE</div>
+            <div class="login__sub">Внутренняя исследовательская база</div>
+          </span>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <span class="panel__title">Аутентификация</span>
+            <span class="aside">QVI-GATE</span>
+          </div>
+          <div class="panel__body padded">
+            <form class="login__form" data-form="login">
+              <div class="field">
+                <label class="label" for="username">Идентификатор</label>
+                <input
+                  class="input"
+                  id="username"
+                  name="username"
+                  autocomplete="username"
+                  spellcheck="false"
+                  placeholder="username"
+                />
+              </div>
+              <div class="field">
+                <label class="label" for="password">Код доступа</label>
+                <input
+                  class="input"
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="••••••••"
+                />
+              </div>
+              <div class="alert alert--critical" data-login-error hidden></div>
+              <button class="btn btn--primary" type="submit" data-login-submit>Войти</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="login__foot">
+          <div>Доступ ограничен. Публичная регистрация отсутствует.</div>
+          <div>QVI-NODE-07 · СЕКТОР 3 · UTC+03</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      import '../scripts/login';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StatusPill from '@components/StatusPill.astro';
+import ClassTag from '@components/ClassTag.astro';
+import KV from '@components/KV.astro';
+import { getDocuments } from '@lib/documents';
+import { marked } from 'marked';
+import { classificationMinRole, isRestrictedDoc } from '@lib/access';
+import { personName, layerName, experimentTitle } from '@lib/registry';
+import { fmtDate } from '@lib/format';
+import type { DocumentMeta } from '@lib/types';
+
+export async function getStaticPaths() {
+  const docs = await getDocuments();
+  return docs.map((doc) => ({ params: { id: doc.id }, props: { doc } }));
+}
+
+interface Props {
+  doc: DocumentMeta;
+}
+
+const { doc } = Astro.props;
+const bodyHtml = marked.parse(doc.body) as string;
+const minRole = classificationMinRole(doc.classification);
+const activePage = isRestrictedDoc(doc.classification) ? 'documents' : 'research';
+---
+
+<BaseLayout title={doc.title} activePage={activePage} minRole={minRole}>
+  <div class="page__head">
+    <div class="kicker">QVI :: DOCUMENT</div>
+    <h1 class="page__title">{doc.title}</h1>
+    <p class="page__sub">{doc.id} · {doc.category}</p>
+  </div>
+
+  <div class="stack">
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__title">Аннотация</span>
+        <span class="aside">ВЕРСИЯ {doc.version}</span>
+      </div>
+      <div class="panel__body padded">
+        <p>{doc.summary}</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__title">Содержимое</span>
+        <span class="aside">MD</span>
+      </div>
+      <div class="panel__body padded">
+        <div class="markdown" set:html={bodyHtml} />
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__title">Метаданные</span>
+      </div>
+      <div class="panel__body">
+        <KV label="Идентификатор"><span class="mono">{doc.id}</span></KV>
+        <KV label="Классификация"><ClassTag value={doc.classification} /></KV>
+        <KV label="Статус"><StatusPill value={doc.status} /></KV>
+        <KV label="Категория">{doc.category}</KV>
+        <KV label="Автор">
+          <a class="link" href={`/personnel/${doc.author}`}>{personName(doc.author)}</a>
+        </KV>
+        <KV label="Должность">{doc.authorPosition}</KV>
+        <KV label="Отдел">{doc.department}</KV>
+        <KV label="Создан"><span class="mono">{fmtDate(doc.created)}</span></KV>
+        <KV label="Изменён"><span class="mono">{fmtDate(doc.modified)}</span></KV>
+        {doc.layer && (
+          <KV label="Слой">
+            <a class="link" href={`/layers/${doc.layer}`}>{layerName(doc.layer)}</a>
+          </KV>
+        )}
+        {doc.experiment && (
+          <KV label="Эксперимент">
+            <a class="link" href={`/experiments/${doc.experiment}`}>{experimentTitle(doc.experiment)}</a>
+          </KV>
+        )}
+        <KV label="Теги"><span class="mono">{doc.tags.join(', ')}</span></KV>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

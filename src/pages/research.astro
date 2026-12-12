@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ClassTag from '@components/ClassTag.astro';
+import { getDocuments } from '@lib/documents';
+import { isRestrictedDoc } from '@lib/access';
+import { personName } from '@lib/registry';
+import { fmtDate } from '@lib/format';
+import type { DocumentMeta } from '@lib/types';
+
+const allDocs = await getDocuments();
+const visible = allDocs.filter((d) => !isRestrictedDoc(d.classification));
+
+const byCategory = new Map<string, DocumentMeta[]>();
+for (const d of visible) {
+  const list = byCategory.get(d.category) ?? [];
+  list.push(d);
+  byCategory.set(d.category, list);
+}
+
+const categories = [...byCategory.entries()];
+---
+
+<BaseLayout title="Научный архив" activePage="research" minRole="researcher">
+  <div class="page__head">
+    <div class="kicker">QVI :: RESEARCH ARCHIVE</div>
+    <h1 class="page__title">Научный архив</h1>
+    <p class="page__sub">Репозиторий научных исследований и наблюдений по категориям.</p>
+  </div>
+
+  <div class="stack">
+    {categories.map(([category, docs]) => (
+      <div class="panel">
+        <div class="panel__head">
+          <span class="panel__title">{category}</span>
+          <span class="aside">{docs.length} ДОК.</span>
+        </div>
+        <div class="panel__body">
+          {docs.map((d) => (
+            <a class="row" href={`/documents/${d.id}`}>
+              <span class="row__id">{d.id}</span>
+              <span class="row__body">
+                <div class="row__title">{d.title}</div>
+                <div class="row__meta">{personName(d.author)} · {fmtDate(d.modified)}</div>
+              </span>
+              <span class="row__aside">
+                <ClassTag value={d.classification} />
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</BaseLayout>

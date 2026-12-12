@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StatusPill from '@components/StatusPill.astro';
+import { PERSONNEL } from '@data/personnel';
+---
+
+<BaseLayout title="Персонал" activePage="personnel" minRole="researcher">
+  <div class="page__head">
+    <div class="kicker">QVI :: PERSONNEL</div>
+    <h1 class="page__title">Персонал</h1>
+    <p class="page__sub">Учёт сотрудников института, их должностей и уровней допуска.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel__head">
+      <span class="panel__title">Сотрудники</span>
+      <span class="aside">{PERSONNEL.length} ЗАПИСЕЙ</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Имя</th>
+            <th>Должность</th>
+            <th>Отдел</th>
+            <th>Допуск</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          {PERSONNEL.map((p) => (
+            <tr>
+              <td><a class="mono id" href={`/personnel/${p.id}`}>{p.id}</a></td>
+              <td>{p.name}</td>
+              <td>{p.position}</td>
+              <td>{p.department}</td>
+              <td class="mono">УР. {p.clearance}</td>
+              <td><StatusPill value={p.status} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

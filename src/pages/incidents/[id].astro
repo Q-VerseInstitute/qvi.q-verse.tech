@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StatusPill from '@components/StatusPill.astro';
+import KV from '@components/KV.astro';
+import { INCIDENTS } from '@data/incidents';
+import { personName, layerName } from '@lib/registry';
+import { fmtDate } from '@lib/format';
+import type { Incident } from '@lib/types';
+
+export function getStaticPaths() {
+  return INCIDENTS.map((i) => ({ params: { id: i.id }, props: { incident: i } }));
+}
+
+interface Props {
+  incident: Incident;
+}
+
+const { incident } = Astro.props;
+---
+
+<BaseLayout title={incident.id} activePage="incidents" minRole="researcher">
+  <div class="page__head">
+    <div class="kicker">QVI :: INCIDENT REPORT</div>
+    <h1 class="page__title">{incident.id}</h1>
+    <p class="page__sub">{layerName(incident.layer)} · {fmtDate(incident.date)}</p>
+  </div>
+
+  <div class="stack">
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__title">Описание</span>
+      </div>
+      <div class="panel__body padded">
+        <p>{incident.description}</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__title">Параметры</span>
+      </div>
+      <div class="panel__body">
+        <KV label="Серьёзность"><StatusPill value={incident.severity} /></KV>
+        <KV label="Статус"><StatusPill value={incident.status} /></KV>
+        <KV label="Слой">
+          <a class="link" href={`/layers/${incident.layer}`}>{layerName(incident.layer)}</a>
+        </KV>
+        <KV label="Дата"><span class="mono">{fmtDate(incident.date)}</span></KV>
+        <KV label="Потери">
+          <span class="mono">{incident.casualties === null ? 'Н/Д' : String(incident.casualties)}</span>
+        </KV>
+        {incident.personnel.length > 0 && (
+          <KV label="Персонал">
+            {incident.personnel.map((p) => (
+              <div><a class="link" href={`/personnel/${p}`}>{personName(p)}</a></div>
+            ))}
+          </KV>
+        )}
+        {incident.related.length > 0 && (
+          <KV label="Связанные инциденты">
+            {incident.related.map((r) => (
+              <div><a class="link" href={`/incidents/${r}`}>{r}</a></div>
+            ))}
+          </KV>
+        )}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+interface Props {
+  value: string;
+}
+
+const { value } = Astro.props;
+
+const TONES: Record<string, string> = {
+  PUBLIC: 'public',
+  INTERNAL: 'internal',
+  RESTRICTED: 'restricted',
+  SECRET: 'secret',
+  'TOP SECRET': 'topsecret',
+};
+
+const LABELS: Record<string, string> = {
+  PUBLIC: 'Открыто',
+  INTERNAL: 'Внутренний',
+  RESTRICTED: 'Ограничен',
+  SECRET: 'Секретно',
+  'TOP SECRET': 'Сов. секретно',
+};
+
+const tone = TONES[value] ?? 'internal';
+const label = LABELS[value] ?? value;
+---
+
+<span class={`tag tag--${tone}`}>{label}</span>

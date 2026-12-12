@@ -1,0 +1,68 @@
+import type { LogEntry } from '@lib/types';
+
+export const LOGS: LogEntry[] = [
+  {
+    id: 'EVT-9F2A',
+    timestamp: '2026-12-11T16:32:04',
+    level: 'INFO',
+    category: 'SYNC',
+    source: 'QVI-CORE',
+    message: 'Синхронизация реестра слоёв завершена. Расхождений не обнаружено.',
+  },
+  {
+    id: 'EVT-9F27',
+    timestamp: '2026-12-11T15:58:41',
+    level: 'WARNING',
+    category: 'INTEGRITY',
+    source: 'OBS-07',
+    message: 'Обнаружено расхождение контрольной суммы в записи LYR-003.',
+  },
+  {
+    id: 'EVT-9F1B',
+    timestamp: '2026-12-11T14:07:12',
+    level: 'INFO',
+    category: 'AUTH',
+    source: 'QVI-GATE',
+    message: 'Создана новая сессия. Уровень допуска подтверждён.',
+  },
+  {
+    id: 'EVT-9EFF',
+    timestamp: '2026-12-10T22:41:55',
+    level: 'CRITICAL',
+    category: 'EXPERIMENT',
+    source: 'EXP-012',
+    message: 'Эксперимент 12: частичная потеря контроля над системой. Персонал оповещён.',
+  },
+  {
+    id: 'EVT-9EF3',
+    timestamp: '2026-12-10T19:14:30',
+    level: 'ERROR',
+    category: 'LAYER',
+    source: 'OBS-04',
+    message: 'Сбой телеметрии LYR-004. Повторное подключение через 3 попытки.',
+  },
+  {
+    id: 'EVT-9ED9',
+    timestamp: '2026-12-10T11:03:08',
+    level: 'INFO',
+    category: 'SYSTEM',
+    source: 'QVI-CORE',
+    message: 'Плановая проверка целостности базы данных. Результат: номинально.',
+  },
+  {
+    id: 'EVT-9EC4',
+    timestamp: '2026-12-09T23:52:17',
+    level: 'WARNING',
+    category: 'ACCESS',
+    source: 'QVI-GATE',
+    message: 'Зафиксирован запрос к засекреченным документам с недостаточным допуском.',
+  },
+  {
+    id: 'EVT-9EB1',
+    timestamp: '2026-12-09T18:26:44',
+    level: 'UNKNOWN',
+    category: 'UNCLASSIFIED',
+    source: '—',
+    message: 'Запись повреждена. Источник не идентифицирован.',
+  },
+];

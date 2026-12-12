@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StatusPill from '@components/StatusPill.astro';
+import ClassTag from '@components/ClassTag.astro';
+import { getDocuments } from '@lib/documents';
+import { isRestrictedDoc } from '@lib/access';
+import { personName } from '@lib/registry';
+import { fmtDate } from '@lib/format';
+
+const rank: Record<string, number> = {
+  'TOP SECRET': 3,
+  SECRET: 2,
+  RESTRICTED: 1,
+  INTERNAL: 0,
+  PUBLIC: 0,
+};
+
+const allDocs = await getDocuments();
+const classified = allDocs.filter((d) => isRestrictedDoc(d.classification)).sort(
+  (a, b) => (rank[b.classification] ?? 0) - (rank[a.classification] ?? 0),
+);
+---
+
+<BaseLayout title="Засекреченные документы" activePage="documents" minRole="senior">
+  <div class="page__head">
+    <div class="kicker">QVI :: CLASSIFIED</div>
+    <h1 class="page__title">Засекреченные документы</h1>
+    <p class="page__sub">Раздел ограниченной информации. Доступ регулируется уровнем допуска.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel__head">
+      <span class="panel__title">Ограниченные материалы</span>
+      <span class="aside">{classified.length} ЗАПИСЕЙ</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Класс</th>
+            <th>Автор</th>
+            <th>Изменён</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>
+          {classified.map((d) => (
+            <tr>
+              <td><a class="mono id" href={`/documents/${d.id}`}>{d.id}</a></td>
+              <td>{d.title}</td>
+              <td><ClassTag value={d.classification} /></td>
+              <td class="mono">{personName(d.author)}</td>
+              <td class="mono">{fmtDate(d.modified)}</td>
+              <td><StatusPill value={d.status} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

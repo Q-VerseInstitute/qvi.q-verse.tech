@@ -1,0 +1,75 @@
+import type { Layer } from '@lib/types';
+const today = new Date().toLocaleDateString();
+
+export const LAYERS: Layer[] = [
+  {
+    id: 'LYR-001',
+    designation: 'PRIMARY STABLE LAYER',
+    name: 'CONTROL',
+    description:
+      'Первичный стабильный слой. Опорная реальность, относительно которой калибруются все остальные слои. Состояние номинальное.',
+    stability: 'STABLE',
+    classification: 'INTERNAL',
+    experiments: ['EXP-000'],
+    discovered: '2025-07-12',
+    lastObserved: today,
+    personnel: ['P-000', 'P-003', 'P-042', 'P-055', 'P-062', 'P-107', 'P-085','P-129', 'P-153', 'P-171'],
+    documents: ['DOC-0001', 'DOC-0003'],
+  },
+  {
+    id: 'LYR-002',
+    designation: 'PRIMARY DAMAGED LAYER',
+    name: 'CONTROL-Nether',
+    description:
+      'Данные изъяты.',
+    stability: 'CRITICAL',
+    classification: 'INTERNAL',
+    experiments: ['EXP-000'],
+    discovered: '2025-07-12',
+    lastObserved: today,
+    personnel: ['P-000', 'P-003', 'P-042', 'P-055', 'P-062', 'P-107', 'P-085','P-129', 'P-153', 'P-171'],
+    documents: ['DOC-0017'],
+  },
+  {
+    id: 'LYR-003',
+    designation: 'PRIMARY UNSTABLE SPACE',
+    name: 'CONTROL-End',
+    description:
+      'Данные изъяты.',
+    stability: 'UNSTABLE',
+    classification: 'INTERNAL',
+    experiments: ['EXP-000'],
+    discovered: '2025-07-20',
+    lastObserved: today,
+    personnel: ['P-000', 'P-003', 'P-042', 'P-055', 'P-062', 'P-107', 'P-085','P-129', 'P-153', 'P-171', 'P-188'],
+    documents: [],
+  },
+  {
+    id: 'LYR-102',
+    designation: 'EXPERIMENTAL LAYER',
+    name: 'ETERNAL_WINTER',
+    description:
+      'Экспериментальный слой с зацикленным зимним климатическим режимом. Наблюдаются локальные аномалии термодинамики. Находится под активной стабилизацией.',
+    stability: 'UNSTABLE',
+    classification: 'RESTRICTED',
+    experiments: ['EXP-001', 'EXP-001.2'],
+    discovered: '2026-04-20',
+    lastObserved: today,
+    personnel: ['P-000', 'P-003', 'P-042', 'P-055', 'P-062', 'P-107', 'P-085', 'P-129', 'P-153', 'P-171', 'P-036'],
+    documents: ['DOC-0007'],
+  },
+  {
+    id: 'LYR-999',
+    designation: 'FRACTURED LAYER CLUSTER',
+    name: 'ETERNAL_WINTER-InfiniteWorlds',
+    description:
+      'Кластер фрагментированных и неконтролируемых слоёв. Число активных фрагментов нестабильно. Доступ запрещён без прямого распоряжения дирекции.',
+    stability: 'CRITICAL',
+    classification: 'SECRET',
+    experiments: ['EXP-012'],
+    discovered: '2026-04-20',
+    lastObserved: '2026-05-29',
+    personnel: ['P-000', 'P-003', 'P-042', 'P-091', 'P-188'],
+    documents: ['DOC-0042'],
+  }
+];

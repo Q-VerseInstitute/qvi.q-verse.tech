@@ -1,0 +1,32 @@
+[
+  {
+    "username": "guest",
+    "password": "gu3$tT",
+    "displayName": "guest@qvi",
+    "role": "guest"
+  },
+  {
+    "username": "researcher",
+    "password": "observer",
+    "displayName": "volnoi@qvi",
+    "role": "researcher"
+  },
+  {
+    "username": "senior",
+    "password": "h0R!_#oN",
+    "displayName": "kovalar@qvi",
+    "role": "senior"
+  },
+  {
+    "username": "qu0i",
+    "password": "b#tT3rFl!3$-u№PiNnED",
+    "displayName": "qu0i@qvi",
+    "role": "admin"
+  },
+  {
+    "username": "reset",
+    "password": "reset",
+    "displayName": "RESET",
+    "role": "guest"
+  }
+]

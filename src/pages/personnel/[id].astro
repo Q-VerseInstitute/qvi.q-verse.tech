@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StatusPill from '@components/StatusPill.astro';
+import KV from '@components/KV.astro';
+import { PERSONNEL } from '@data/personnel';
+import { documentTitle } from '@lib/registry';
+import type { Personnel } from '@lib/types';
+
+export function getStaticPaths() {
+  return PERSONNEL.map((p) => ({ params: { id: p.id }, props: { person: p } }));
+}
+
+interface Props {
+  person: Personnel;
+}
+
+const { person } = Astro.props;
+
+const docTitles: Record<string, string> = {};
+for (const id of person.documents) {
+  docTitles[id] = await documentTitle(id);
+}
+---
+
+<BaseLayout title={person.name} activePage="personnel" minRole="researcher">
+  <div class="page__head">
+    <div class="kicker">QVI :: PERSONNEL {person.id}</div>
+    <h1 class="page__title">{person.name}</h1>
+    <p class="page__sub">{person.position} · {person.department}</p>
+  </div>
+
+  <div class="stack">
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__title">Биография</span>
+      </div>
+      <div class="panel__body padded">
+        <p>{person.bio}</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <span class="panel__title">Учётные данные</span>
+      </div>
+      <div class="panel__body">
+        <KV label="Должность">{person.position}</KV>
+        <KV label="Отдел">{person.department}</KV>
+        <KV label="Допуск"><span class="mono">УРОВЕНЬ {person.clearance}</span></KV>
+        <KV label="Статус"><StatusPill value={person.status} /></KV>
+        {person.documents.length > 0 && (
+          <KV label="Документы">
+            {person.documents.map((d) => (
+              <div><a class="link" href={`/documents/${d}`}>{docTitles[d]}</a></div>
+            ))}
+          </KV>
+        )}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

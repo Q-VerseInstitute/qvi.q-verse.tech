@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import StatusPill from '@components/StatusPill.astro';
+import { EXPERIMENTS } from '@data/experiments';
+import { layerName } from '@lib/registry';
+import { fmtDate } from '@lib/format';
+---
+
+<BaseLayout title="Архив экспериментов" activePage="experiments" minRole="researcher">
+  <div class="page__head">
+    <div class="kicker">QVI :: EXPERIMENT ARCHIVE</div>
+    <h1 class="page__title">Архив экспериментов</h1>
+    <p class="page__sub">База экспериментов QVI, включая связанные слои и инциденты.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel__head">
+      <span class="panel__title">Эксперименты</span>
+      <span class="aside">{EXPERIMENTS.length} ЗАПИСЕЙ</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Цель</th>
+            <th>Статус</th>
+            <th>Слои</th>
+            <th>Начало</th>
+            <th>Окончание</th>
+          </tr>
+        </thead>
+        <tbody>
+          {EXPERIMENTS.map((e) => (
+            <tr>
+              <td><a class="mono id" href={`/experiments/${e.id}`}>{e.id}</a></td>
+              <td>{e.title}</td>
+              <td>{e.objective}</td>
+              <td><StatusPill value={e.status} /></td>
+              <td class="mono">{e.layers.map(layerName).join(', ')}</td>
+              <td class="mono">{fmtDate(e.startDate)}</td>
+              <td class="mono">{e.endDate ? fmtDate(e.endDate) : '–'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</BaseLayout>

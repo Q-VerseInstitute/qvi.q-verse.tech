@@ -1,0 +1,66 @@
+---
+interface Props {
+  value: string;
+}
+
+const { value } = Astro.props;
+
+const TONES: Record<string, string> = {
+  STABLE: 'stable',
+  ACTIVE: 'stable',
+  RESOLVED: 'stable',
+  CONCLUDED: 'stable',
+  INFO: 'info',
+  UNSTABLE: 'unstable',
+  SUSPENDED: 'unstable',
+  CONTAINED: 'unstable',
+  OPEN: 'unstable',
+  WARNING: 'warning',
+  MODERATE: 'warning',
+  MISSING: 'warning',
+  RESTRICTED: 'warning',
+  DRAFT: 'unknown',
+  CRITICAL: 'critical',
+  COLLAPSING: 'critical',
+  TERMINATED: 'critical',
+  COMPROMISED: 'critical',
+  ERROR: 'error',
+  HIGH: 'error',
+  ARCHIVED: 'archived',
+  CLOSED: 'archived',
+  DELETED: 'archived',
+  UNKNOWN: 'unknown',
+};
+
+const LABELS: Record<string, string> = {
+  STABLE: 'Стабилен',
+  ACTIVE: 'Активен',
+  RESOLVED: 'Решён',
+  CONCLUDED: 'Завершён',
+  INFO: 'INFO',
+  UNSTABLE: 'Нестабилен',
+  SUSPENDED: 'Приостановлен',
+  CONTAINED: 'Локализован',
+  OPEN: 'Открыт',
+  WARNING: 'WARNING',
+  MODERATE: 'Средний',
+  MISSING: 'Пропал',
+  RESTRICTED: 'Ограничен',
+  DRAFT: 'Черновик',
+  CRITICAL: 'Критический',
+  COLLAPSING: 'Разрушается',
+  TERMINATED: 'Прекращён',
+  COMPROMISED: 'Скомпрометирован',
+  ERROR: 'ERROR',
+  HIGH: 'Высокий',
+  ARCHIVED: 'Архив',
+  CLOSED: 'Закрыт',
+  DELETED: 'Удалён',
+  UNKNOWN: 'Неизвестно',
+};
+
+const tone = TONES[value] ?? 'unknown';
+const label = LABELS[value] ?? value;
+---
+
+<span class={`pill pill--${tone}`}>{label}</span>
