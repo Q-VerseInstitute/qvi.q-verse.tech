@@ -4,7 +4,7 @@ import StatusPill from '@components/StatusPill.astro';
 import ClassTag from '@components/ClassTag.astro';
 import KV from '@components/KV.astro';
 import { getDocuments } from '@lib/documents';
-import { marked } from 'marked';
+import { renderMarkdown, redactText } from '@lib/markdown';
 import { classificationMinRole, isRestrictedDoc } from '@lib/access';
 import { personName, layerName, experimentTitle } from '@lib/registry';
 import { fmtDate } from '@lib/format';
@@ -20,7 +20,7 @@ interface Props {
 }
 
 const { doc } = Astro.props;
-const bodyHtml = marked.parse(doc.body) as string;
+const bodyHtml = renderMarkdown(doc.body);
 const minRole = classificationMinRole(doc.classification);
 const activePage = isRestrictedDoc(doc.classification) ? 'documents' : 'research';
 ---
@@ -39,7 +39,7 @@ const activePage = isRestrictedDoc(doc.classification) ? 'documents' : 'research
         <span class="aside">ВЕРСИЯ {doc.version}</span>
       </div>
       <div class="panel__body padded">
-        <p>{doc.summary}</p>
+        <p set:html={redactText(doc.summary)} />
       </div>
     </div>
 

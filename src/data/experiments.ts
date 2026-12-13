@@ -2,7 +2,7 @@ import type { Experiment } from '@lib/types';
 
 export const EXPERIMENTS: Experiment[] = [
   {
-    id: 'EXP-000',
+    id: 'EXP-00',
     title: 'Continuous Observation',
     objective:
       'Обеспечение непрерывного наблюдения за CONTROL Layer и поддержание актуальных данных о его структурной стабильности.',
@@ -10,16 +10,16 @@ export const EXPERIMENTS: Experiment[] = [
       'Программа постоянного мониторинга основного стабильного слоя QVI. Предусматривает регистрацию изменений окружающей среды, выявление аномальных явлений и анализ отклонений от установленных параметров реальности. CONTROL Layer рассматривается как основной эталон для сравнительного исследования других слоёв.',
     layers: ['LYR-001', 'LYR-002', 'LYR-003'],
     participants: [],
-    personnel: ['P-000', 'P-003', 'P-042', 'P-055', 'P-062', 'P-085', 'P-153', 'P-036'],
+    personnel: ['P-000', 'P-003', 'P-042', 'P-055', 'P-062', 'P-085', 'P-129', 'P-153', 'P-036'],
     status: 'ACTIVE',
     startDate: '2025-07-12',
     endDate: null,
-    documents: ['DOC-0001'],
+    documents: ['DOC-001-0'],
     incidents: [],
   },
 
   {
-    id: 'EXP-001',
+    id: 'EXP-01',
     title: 'The Eternal Winter',
     objective:
       'Исследование поведения субъектов и аномальных процессов в условиях длительной изоляции, экстремально низких температур и нестабильности окружающей среды.',
@@ -31,12 +31,12 @@ export const EXPERIMENTS: Experiment[] = [
     status: 'CLOSED',
     startDate: '2026-04-20',
     endDate: '2026-05-19',
-    documents: [],
+    documents: ['DOC-102-0'],
     incidents: [],
   },
 
   {
-    id: 'EXP-001.2',
+    id: 'EXP-01.2',
     title: 'The Eternal Winter: Reiteration',
     objective:
       'Исследование повреждённых реальностей, механизмов деградации Layers и причин нарушения межслойной синхронизации.',
@@ -48,7 +48,7 @@ export const EXPERIMENTS: Experiment[] = [
     status: 'SUSPENDED',
     startDate: '2026-10-25',
     endDate: null,
-    documents: [],
+    documents: ['DOC-102-1'],
     incidents: [],
   },
 ];

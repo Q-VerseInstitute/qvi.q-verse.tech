@@ -4,6 +4,7 @@ import StatusPill from '@components/StatusPill.astro';
 import KV from '@components/KV.astro';
 import { PERSONNEL } from '@data/personnel';
 import { documentTitle } from '@lib/registry';
+import { redactText } from '@lib/markdown';
 import type { Personnel } from '@lib/types';
 
 export function getStaticPaths() {
@@ -35,7 +36,7 @@ for (const id of person.documents) {
         <span class="panel__title">Биография</span>
       </div>
       <div class="panel__body padded">
-        <p>{person.bio}</p>
+        <p set:html={redactText(person.bio)} />
       </div>
     </div>
 

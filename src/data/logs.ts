@@ -4,14 +4,14 @@ export const LOGS: LogEntry[] = [
   {
     id: 'EVT-9F2A',
     timestamp: '2026-12-11T16:32:04',
-    level: 'INFO',
+    level: 'CRITICAL',
     category: 'SYNC',
     source: 'QVI-CORE',
-    message: 'Синхронизация реестра слоёв завершена. Расхождений не обнаружено.',
+    message: 'Синхронизация реестра слоёв завершена. Обнаружено расхождение.',
   },
   {
     id: 'EVT-9F27',
-    timestamp: '2026-12-11T15:58:41',
+    timestamp: '2026-12-09T15:58:41',
     level: 'WARNING',
     category: 'INTEGRITY',
     source: 'OBS-07',
@@ -19,7 +19,7 @@ export const LOGS: LogEntry[] = [
   },
   {
     id: 'EVT-9F1B',
-    timestamp: '2026-12-11T14:07:12',
+    timestamp: '2026-12-12T23:07:12',
     level: 'INFO',
     category: 'AUTH',
     source: 'QVI-GATE',
@@ -27,11 +27,11 @@ export const LOGS: LogEntry[] = [
   },
   {
     id: 'EVT-9EFF',
-    timestamp: '2026-12-10T22:41:55',
+    timestamp: '2026-05-18T20:41:55',
     level: 'CRITICAL',
     category: 'EXPERIMENT',
-    source: 'EXP-012',
-    message: 'Эксперимент 12: частичная потеря контроля над системой. Персонал оповещён.',
+    source: 'EXP-01',
+    message: 'Эксперимент EXP-01: частичная потеря контроля над системой. Персонал оповещён.',
   },
   {
     id: 'EVT-9EF3',
@@ -39,7 +39,7 @@ export const LOGS: LogEntry[] = [
     level: 'ERROR',
     category: 'LAYER',
     source: 'OBS-04',
-    message: 'Сбой телеметрии LYR-004. Повторное подключение через 3 попытки.',
+    message: 'Сбой телеметрии LYR-003. Повторное подключение через 3 попытки.',
   },
   {
     id: 'EVT-9ED9',
@@ -51,7 +51,7 @@ export const LOGS: LogEntry[] = [
   },
   {
     id: 'EVT-9EC4',
-    timestamp: '2026-12-09T23:52:17',
+    timestamp: '2026-12-12T23:12:17',
     level: 'WARNING',
     category: 'ACCESS',
     source: 'QVI-GATE',

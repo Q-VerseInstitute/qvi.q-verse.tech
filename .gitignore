@@ -4,8 +4,6 @@
 
 /.astro/
 
-/src/content/documents/
-
 /.vscode/
 
 .DS_Store

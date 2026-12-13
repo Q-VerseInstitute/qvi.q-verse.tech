@@ -4,6 +4,7 @@ import StatusPill from '@components/StatusPill.astro';
 import { EXPERIMENTS } from '@data/experiments';
 import { layerName } from '@lib/registry';
 import { fmtDate } from '@lib/format';
+import { redactText } from '@lib/markdown';
 ---
 
 <BaseLayout title="Архив экспериментов" activePage="experiments" minRole="researcher">
@@ -36,7 +37,7 @@ import { fmtDate } from '@lib/format';
             <tr>
               <td><a class="mono id" href={`/experiments/${e.id}`}>{e.id}</a></td>
               <td>{e.title}</td>
-              <td>{e.objective}</td>
+              <td set:html={redactText(e.objective)} />
               <td><StatusPill value={e.status} /></td>
               <td class="mono">{e.layers.map(layerName).join(', ')}</td>
               <td class="mono">{fmtDate(e.startDate)}</td>

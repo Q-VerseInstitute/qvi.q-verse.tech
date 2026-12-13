@@ -2,11 +2,19 @@ import type { SystemNotification } from '@lib/types';
 
 export const NOTIFICATIONS: SystemNotification[] = [
   {
-    id: 'NTF-118',
+    id: 'NTF-119',
     level: 'WARNING',
     title: '[QVI::WARNING] Расхождение целостности',
     message: 'Обнаружено расхождение контрольной суммы в архивной записи LYR-003. Запущена повторная проверка.',
     timestamp: '2026-12-11T15:58:41',
+    acknowledged: false,
+  },
+  {
+    id: 'NTF-118',
+    level: 'WARNING',
+    title: '[QVI::CRITICAL] Эксперимент EXP-01.2',
+    message: 'Частичная потеря контроля над системой. Соблюдайте протокол изоляции при работе с LYR-102.',
+    timestamp: '2026-12-10T22:41:55',
     acknowledged: false,
   },
   {

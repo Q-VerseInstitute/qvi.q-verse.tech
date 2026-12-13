@@ -5,6 +5,7 @@ import KV from '@components/KV.astro';
 import { EXPERIMENTS } from '@data/experiments';
 import { personName, layerName, documentTitle } from '@lib/registry';
 import { fmtDate } from '@lib/format';
+import { redactText } from '@lib/markdown';
 import type { Experiment } from '@lib/types';
 
 export function getStaticPaths() {
@@ -27,7 +28,7 @@ for (const id of experiment.documents) {
   <div class="page__head">
     <div class="kicker">QVI :: EXPERIMENT {experiment.id}</div>
     <h1 class="page__title">{experiment.title}</h1>
-    <p class="page__sub">{experiment.objective}</p>
+    <p class="page__sub" set:html={redactText(experiment.objective)} />
   </div>
 
   <div class="stack">
@@ -36,7 +37,7 @@ for (const id of experiment.documents) {
         <span class="panel__title">Описание</span>
       </div>
       <div class="panel__body padded">
-        <p>{experiment.description}</p>
+        <p set:html={redactText(experiment.description)} />
       </div>
     </div>
 

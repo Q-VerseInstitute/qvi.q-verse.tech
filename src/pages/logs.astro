@@ -3,6 +3,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import StatusPill from '@components/StatusPill.astro';
 import { LOGS } from '@data/logs';
 import { fmtTimestamp } from '@lib/format';
+import { redactText } from '@lib/markdown';
 
 const sorted = [...LOGS].sort((a, b) => b.timestamp.localeCompare(a.timestamp));
 ---
@@ -39,7 +40,7 @@ const sorted = [...LOGS].sort((a, b) => b.timestamp.localeCompare(a.timestamp));
               <td><StatusPill value={l.level} /></td>
               <td class="mono">{l.category}</td>
               <td class="mono">{l.source}</td>
-              <td>{l.message}</td>
+              <td set:html={redactText(l.message)} />
             </tr>
           ))}
         </tbody>

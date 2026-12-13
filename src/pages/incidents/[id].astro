@@ -5,6 +5,7 @@ import KV from '@components/KV.astro';
 import { INCIDENTS } from '@data/incidents';
 import { personName, layerName } from '@lib/registry';
 import { fmtDate } from '@lib/format';
+import { redactText } from '@lib/markdown';
 import type { Incident } from '@lib/types';
 
 export function getStaticPaths() {
@@ -31,7 +32,7 @@ const { incident } = Astro.props;
         <span class="panel__title">Описание</span>
       </div>
       <div class="panel__body padded">
-        <p>{incident.description}</p>
+        <p set:html={redactText(incident.description)} />
       </div>
     </div>
 

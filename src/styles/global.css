@@ -892,6 +892,45 @@ a.row:hover {
   padding: 0 2px;
 }
 
+.redact {
+  display: inline-block;
+  padding: 1px 7px;
+  margin: 0 2px;
+  vertical-align: baseline;
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  background: #04060a;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  white-space: nowrap;
+  user-select: none;
+  color: var(--text-2);
+}
+
+.redact[data-kind='redacted'] {
+  color: var(--red);
+  border-color: rgba(165, 30, 39, 0.5);
+  background: linear-gradient(180deg, rgba(165, 30, 39, 0.12), rgba(4, 6, 10, 0.6));
+}
+
+.redact[data-kind='expunged'] {
+  color: var(--red-critical);
+  border-color: rgba(209, 45, 56, 0.65);
+  background: linear-gradient(180deg, rgba(209, 45, 56, 0.18), rgba(4, 6, 10, 0.6));
+  text-shadow: 0 0 9px rgba(209, 45, 56, 0.5);
+  box-shadow: 0 0 0 1px rgba(209, 45, 56, 0.12);
+}
+
+.redact[data-kind='empty'] {
+  color: var(--cyan);
+  border-color: rgba(20, 155, 159, 0.35);
+  background: linear-gradient(180deg, rgba(20, 155, 159, 0.1), rgba(4, 6, 10, 0.6));
+}
+
 .divider {
   height: 1px;
   background: var(--border);

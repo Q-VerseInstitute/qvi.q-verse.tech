@@ -6,6 +6,7 @@ import KV from '@components/KV.astro';
 import { LAYERS } from '@data/layers';
 import { personName, experimentTitle, documentTitle } from '@lib/registry';
 import { fmtDate } from '@lib/format';
+import { redactText } from '@lib/markdown';
 import type { Layer } from '@lib/types';
 
 export function getStaticPaths() {
@@ -37,7 +38,7 @@ for (const id of layer.documents) {
         <span class="panel__title">Описание</span>
       </div>
       <div class="panel__body padded">
-        <p>{layer.description}</p>
+        <p set:html={redactText(layer.description)} />
       </div>
     </div>
 

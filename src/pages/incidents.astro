@@ -4,6 +4,7 @@ import StatusPill from '@components/StatusPill.astro';
 import { INCIDENTS } from '@data/incidents';
 import { layerName } from '@lib/registry';
 import { fmtDate } from '@lib/format';
+import { redactText } from '@lib/markdown';
 
 const sorted = [...INCIDENTS].sort((a, b) => b.date.localeCompare(a.date));
 
@@ -46,7 +47,7 @@ function casualties(n: number | null): string {
               <td class="mono">{fmtDate(i.date)}</td>
               <td><StatusPill value={i.status} /></td>
               <td class="mono">{casualties(i.casualties)}</td>
-              <td>{i.description}</td>
+              <td set:html={redactText(i.description)} />
             </tr>
           ))}
         </tbody>

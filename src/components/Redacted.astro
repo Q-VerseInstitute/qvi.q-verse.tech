@@ -1,0 +1,11 @@
+---
+interface Props {
+  kind?: 'redacted' | 'expunged' | 'empty';
+  label?: string;
+}
+
+const { kind = 'redacted', label } = Astro.props;
+const text = label ?? (kind === 'expunged' ? 'DATA EXPUNGED' : kind === 'empty' ? 'NO DATA' : 'REDACTED');
+---
+
+<span class="redact" data-kind={kind}>[{text}]</span>
