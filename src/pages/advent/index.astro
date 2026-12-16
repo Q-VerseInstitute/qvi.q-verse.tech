@@ -1,0 +1,132 @@
+---
+import adventData from "@data/advent-2026.json";
+import "@styles/advent.css";
+
+const { year, month, title, subtitle, description, weekdays, events } = adventData;
+
+const daysInMonth = new Date(year, month, 0).getDate();
+const firstDayOffset = (new Date(year, month - 1, 1).getDay() + 6) % 7;
+const totalCells = Math.ceil((firstDayOffset + daysInMonth) / 7) * 7;
+
+const eventsByDay = new Map(
+  events.map((event) => [event.day, event])
+);
+
+const calendarDays = Array.from({ length: totalCells }, (_, index) => {
+  const day = index - firstDayOffset + 1;
+
+  return {
+    day: day > 0 && day <= daysInMonth ? day : null,
+    event: eventsByDay.get(day) ?? null
+  };
+});
+
+const monthName = new Date(year, month - 1, 1)
+  .toLocaleString("en-US", { month: "long" })
+  .toUpperCase();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | Q-Verse Institute</title>
+    <meta name="description" content={description} />
+  </head>
+
+  <body>
+    <main class="advent">
+      <header class="advent-header">
+        <div class="system-label">
+          <span class="system-indicator"></span>
+          Q-VERSE INSTITUTE
+        </div>
+
+        <p class="advent-subtitle">{subtitle}</p>
+        <h1>{title}</h1>
+        <p class="advent-description">{description}</p>
+      </header>
+
+      <section class="calendar-section">
+        <div class="calendar-heading">
+          <div>
+            <span class="section-label">EVENT SCHEDULE</span>
+            <h2>{monthName} {year}</h2>
+          </div>
+
+          <span class="calendar-counter">
+            {events.length} SCHEDULED EVENTS
+          </span>
+        </div>
+
+        <div class="calendar">
+          <div class="calendar-weekdays">
+            {weekdays.map((weekday) => (
+              <div class="weekday">{weekday}</div>
+            ))}
+          </div>
+
+          <div class="calendar-grid">
+            {calendarDays.map(({ day, event }) => (
+              day ? (
+                event ? (
+                  <button
+                    class="day event-day"
+                    type="button"
+                    data-day={day}
+                    data-event-day={event.day}
+                  >
+                    <span class="day-number">{day}</span>
+                    <span class="day-indicator"></span>
+                    <span class="day-event-label">{event.tag}</span>
+                  </button>
+                ) : (
+                  <div class="day">
+                    <span class="day-number">{day}</span>
+                  </div>
+                )
+              ) : (
+                <div class="day empty-day"></div>
+              )
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="event-details" aria-live="polite">
+        <div class="details-top">
+          <span class="section-label">EVENT DETAILS</span>
+        </div>
+
+        <div class="details-content">
+        <div class="details-date">
+            <span data-date>--</span>
+            <span>{monthName} {year}</span>
+        </div>
+
+        <div class="details-info">
+            <span class="details-tag" data-detail-tag>AWAITING SELECTION</span>
+            <h2 data-title>Запись не выбрана</h2>
+            <p class="details-subtitle" data-subtitle>
+            Ожидание идентификатора события.
+            </p>
+            <p class="details-description" data-description>
+            Выберите доступную дату для просмотра архивной записи.
+            Некоторые материалы могут быть недоступны до наступления указанной даты.
+            </p>
+        </div>
+        </div>
+      </section>
+
+      <footer class="advent-footer">
+        <span>QVI // SEASONAL OPERATIONS</span>
+        <span>DOCUMENT CLASS: PUBLIC</span>
+      </footer>
+    </main>
+
+    <script>
+      import "src/scripts/advent";
+    </script>
+  </body>
+</html>
